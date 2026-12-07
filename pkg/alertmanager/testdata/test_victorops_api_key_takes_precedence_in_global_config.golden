@@ -1,3 +1,0 @@
-global:
-  victorops_api_key: foo
-templates: []

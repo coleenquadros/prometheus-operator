@@ -1,5 +1,0 @@
-receivers:
-- name: ""
-  slack_configs:
-  - timeout: 1m
-templates: []

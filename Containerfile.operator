@@ -4,17 +4,21 @@
 FROM registry.redhat.io/openshift/golang-builder:golang-builder-v1.26-rhel9 AS builder
 
 WORKDIR /workspace
-COPY . .
 
-RUN go mod vendor
-RUN GOFLAGS="" CGO_ENABLED=1 GOEXPERIMENT=strictfipsruntime go build -o operator ./cmd/operator/
+# Source is imported via the openshift-prometheus-operator submodule, which
+# tracks https://github.com/openshift/prometheus-operator. Bump the submodule
+# reference rather than editing the source here.
+COPY openshift-prometheus-operator/ .
+
+ENV GOFLAGS=""
+
+
+RUN CGO_ENABLED=1 GOEXPERIMENT=strictfipsruntime go build -mod=vendor -o operator ./cmd/operator/
 
 FROM registry.redhat.io/ubi9/ubi-minimal-pqc:latest
 
 COPY --from=builder /workspace/operator /bin/operator
-
 USER 1001
-
 ENTRYPOINT ["/bin/operator"]
 
 LABEL com.redhat.component="prometheus-operator" \

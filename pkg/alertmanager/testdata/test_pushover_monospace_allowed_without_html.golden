@@ -1,7 +1,0 @@
-receivers:
-- name: ""
-  pushover_configs:
-  - user_key: foo
-    token: bar
-    monospace: true
-templates: []

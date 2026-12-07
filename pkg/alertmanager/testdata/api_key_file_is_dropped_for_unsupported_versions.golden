@@ -1,5 +1,0 @@
-receivers:
-- name: opsgenie
-  opsgenie_configs:
-  - {}
-templates: []

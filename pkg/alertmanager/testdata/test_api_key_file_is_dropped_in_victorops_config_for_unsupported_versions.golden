@@ -1,5 +1,0 @@
-receivers:
-- name: ""
-  victorops_configs:
-  - {}
-templates: []

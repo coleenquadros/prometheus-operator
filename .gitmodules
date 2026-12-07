@@ -1,0 +1,4 @@
+[submodule "openshift-prometheus-operator"]
+	path = openshift-prometheus-operator
+	url = https://github.com/openshift/prometheus-operator.git
+	branch = release-5.1
